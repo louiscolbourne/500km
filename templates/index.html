@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>500km Tracker</title>
+</head>
+<body>
+    <h1>🏃 500km Running Goal</h1>
+
+    <h2>Add Run</h2>
+    <form method="POST">
+        <input type="date" name="date" required>
+        <input type="number" step="0.1" name="distance" placeholder="Distance (km)" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Progress</h2>
+    <p>Total: {{ total }} km</p>
+    <p>Remaining: {{ remaining }} km</p>
+    <p>Progress: {{ progress }}%</p>
+
+    <progress value="{{ total }}" max="{{ goal }}"></progress>
+
+    <h2>Run History</h2>
+    <ul>
+        {% for run in runs %}
+            <li>{{ run[0] }} - {{ run[1] }} km</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
